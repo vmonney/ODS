@@ -1,267 +1,141 @@
 # ODS AngularJS Filters Reference
 
-This reference lists all available AngularJS filters in the OpenDataSoft environment.
-**Usage Rule:** Use these filters within `{{ }}` expressions or `ng-bind` directives. Do not try to import external JS libraries for these tasks.
+## ODS Platform Helpers
 
-## 1. ODS Specific (Platform Helpers)
-> **Use Case:** Handling dataset metadata, images, and ODS-specific data types.
+### imageify
+Converts a text URL into an HTML `<img>` tag.
+**Usage:** `{{ url | imageify }}`
 
-- **`imageify`**: Converts a text URL into an HTML `<img>` tag.
-- usage
-{{ imageify_expression | imageify }}
+### videoify
+Converts a text URL (YouTube/Vimeo) into an embedded video player.
+**Usage:** `{{ url | videoify }}`
 
-- parameters
-Param	Type	Details
-url	
-string
-A url pointing to an image file (with a jpg, jpeg, png or gif extension)
-- returns
-string
-An img tag pointing to the image.
+### imageUrl
+Returns a viewable URL for an ODS `file` field.
+**Usage:** `{{ fileField | imageUrl:context }}`
+**Params:** `context` (DatasetContext)
 
-- **`videoify`**: Converts a text URL (YouTube/Vimeo) into an embedded video player.
-- usage
-{{ videoify_expression | videoify }}
-- parameters
-Param	Type	Details
-url	
-string
-A youtube, dailymotion or vimeo URL.
+### thumbnailUrl
+Returns a thumbnail URL for an ODS `file` field.
+**Usage:** `{{ fileField | thumbnailUrl:context }}`
+**Params:** `context` (DatasetContext)
 
-- returns
-string
-An iframe tag including the relevant video player configured with the input url
+### themeColor
+Returns the hex color code for a dataset theme.
+**Usage:** `{{ themeName | themeColor }}`
 
+### themeSlug
+Returns the URL-friendly slug of a theme name.
+**Usage:** `{{ themeName | themeSlug }}`
 
+### fieldsFilter
+Filters a list of field objects by name.
+**Usage:** `{{ fields | fieldsFilter:fieldNames }}`
+**Params:** `fieldNames` (Array of strings)
 
-- **`imageUrl`**: Processes an ODS image field object to return a viewable URL.
-- usage
-{{ imageUrl_expression | imageUrl:context }}
-- parameters
-Param	Type	Details
-fieldValue	
-Object
-A record field of type file
+### shortSummary
+Extracts a short HTML summary from text.
+**Usage:** `{{ htmlContent | shortSummary:length }}`
 
-context	
-DatasetContext
-CatalogContext
-The context from which the record is extracted
-- returns
-string
-A url pointing to the file itself.
+### shortTextSummary
+Extracts a short plain-text summary (strips HTML).
+**Usage:** `{{ textContent | shortTextSummary:length }}`
 
+### nofollow
+Adds `rel="nofollow"` and `target="_blank"` to links in HTML.
+**Usage:** `{{ htmlContent | nofollow }}`
 
+## Date & Time (Moment.js)
 
-- **`thumbnailUrl`**: Similar to `imageUrl` but returns the thumbnail version (faster loading).
-- usage
-{{ thumbnailUrl_expression | thumbnailUrl:context }}
-- parameters
-Param	Type	Details
-fieldValue	
-Object
-A record field of type file
+### moment
+Formats a date.
+**Usage:** `{{ date | moment:formatString }}`
+**Example:** `{{ date | moment:'DD/MM/YYYY' }}`
 
-context	
-DatasetContext
-CatalogContext
-The context from which the record is extracted
-- returns
-string
-A url pointing to a thumbnail of the file.
+### timesince
+Displays relative time (e.g., "2 hours ago").
+**Usage:** `{{ date | timesince }}`
 
+### momentadd
+Adds time to a date.
+**Usage:** `{{ date | momentadd:unit:amount }}`
+**Params:** `unit` ('days', 'months'), `amount` (number)
 
-- **`themeColor`**: Returns the hexadecimal color code associated with a dataset theme name.
-- usage
-{{ themeColor_expression | themeColor }}
-- parameters
-Param	Type	Details
-theme	
-string
-A theme's slug (that is, its name normalized, see themeSlug)
-- returns
-string
-The hexadecimal color code for this theme, as defined through ODSWidgetsConfig's theme setting.
-- **`themeSlug`**: Converts a theme name into its URL-friendly slug.
-- usage
-{{ themeSlug_expression | themeSlug }}
-- parameters
-Param	Type	Details
-themeName	
-string
-A theme's full name
-- returns
+### momentdiff
+Calculates difference between two dates.
+**Usage:** `{{ endDate | momentdiff:startDate:unit }}`
 
-string
-The slugified (that is normalized, with dashes instead of spaces) version of themeName.
-- **`fieldsFilter`**: Filters a list of fields based on specific criteria (often used in `ods-dataset-context`).
-- usage
-{{ fieldsFilter_expression | fieldsFilter:fields }}
-- parameters
-Param	Type	Details
-fieldNames	
-string[]
-A list of field names.
+### isAfter / isBefore
+Boolean date comparison.
+**Usage:** `{{ date1 | isAfter:date2 }}`
 
-fields	
-Object[]
-A list of fields as returned by the API.
-- returns
+## Text Manipulation
 
-Object[]
-A sublist of the fields input, containing only fields which are referenced in the fieldNames attribute.
-- **`shortSummary`**: Extracts a short summary from dataset metadata (HTML aware).
-- usage
-{{ shortSummary_expression | shortSummary:length }}
-- parameters
-Param	Type	Details
-text	
-string
-Some HTML
+### capitalize
+Capitalizes first letter.
+**Usage:** `{{ text | capitalize }}`
 
-length	
-number
-The maximum length of the summary
-- returns
-string
-A short summary from the given text, usually the first paragraph. If longer than the required length, an ellipsis will be made. This function should not be used with unsafe HTML.
+### truncate
+Truncates text with ellipsis.
+**Usage:** `{{ text | truncate:length }}`
 
-- **`shortTextSummary`**: Extracts a short summary as plain text (strips HTML).
-- usage
-{{ shortTextSummary_expression | shortTextSummary:length }}
-- parameters
-Param	Type	Details
-text	
-string
-Some text
+### slugify
+Converts to slug (lowercase, dashes).
+**Usage:** `{{ text | slugify }}`
 
-length	
-number
-The maximum length of the summary
-- returns
-string
-A short summary from the given text, usually the first paragraph. If longer than the required length, an ellipsis will be made.
+### normalize
+Removes accents/special chars.
+**Usage:** `{{ text | normalize }}`
 
-- **`nofollow`**: Adds `rel="nofollow"` attributes to links within an HTML string (SEO safety).
-- usage
-{{ nofollow_expression | nofollow }}
-- parameters
-Param	Type	Details
-html	
-string
-A string of html code.
-- returns
-string
-The input html code with all link tags now including the attributes target="_blank" and rel="nofollow"
+### split
+Splits string into array.
+**Usage:** `{{ string | split:separator }}`
 
-## 2. Date & Time (Moment.js Wrappers)
-> **Use Case:** Formatting dates directly in the view.
-> **Note:** ODS uses Moment.js syntax.
+### uriEncode
+URI encoding (ignores protocol).
+**Usage:** `{{ text | uriEncode }}`
 
-- **`moment`**: Formats a date string.
--usage 
-{{ moment_expression | moment:format }}
-- parameters
-Param	Type	Details
-date	
-string
-Date
-Number
-Array
-Moment
-A date
+### uriComponentEncode
+Full URI component encoding.
+**Usage:** `{{ text | uriComponentEncode }}`
 
-format	
-string
-See http://momentjs.com/docs/#/displaying/format/ for the full list of options
-- returns 
-string
-The input date, formatted.
+## Logic & Math
 
-  - *Syntax:* `date_variable | moment : 'format_string'`
-  - *Example:* `{{ record.fields.date | moment : 'DD/MM/YYYY' }}`
-- **`timesince`**: Displays time elapsed since the date (e.g., "2 hours ago").
-- usage
-{{ timesince_expression | timesince }}
--parameters
-Param	Type	Details
-date	
-string
-Date
-Number
-Array
-Moment
-A date
-- returns
-Returns
-string
-A fully localized string describing the time between the input date and now. For example: "A few seconds ago"
-- **`momentadd`**: Adds time to a date.
-  - usage
-  {{ momentadd_expression | momentadd:precision:number }}
-  - parameters
-  Param	Type	Details
-date	
-string
-Date
-Number
-Array
-Moment
-A date
+### math
+Performs math operations.
+**Usage:** `{{ value | math:function:operand }}`
+**Functions:** `abs`, `ceil`, `floor`, `round`, `sqrt`, `pow`, `+`, `-`, `/`, `*`
 
-precision	
-string
-A unit describing the type of the number parameter. Can be any of years, quarters, months, weeks, days, hours, minutes, seconds or milliseconds.
+### isDefined
+Returns true if defined.
+**Usage:** `{{ val | isDefined }}`
 
-number	
-number
-How many years, hours, minutes (depending on precision) should be added. Can be a negative number.
-- returns
+### isEmpty
+Returns true if empty (string/array/object).
+**Usage:** `{{ val | isEmpty }}`
 
-Moment
-A date
-    - *Example:* `{{ '2023-01-01' | momentadd : 'days' : 7 }}`
+## JSON & Objects
 
-- **`momentdiff`**: Calculates the difference between two dates.
-- usage
-{{ momentdiff_expression | momentdiff:date2:measurement }}
+### keys / values
+Returns keys or values array.
+**Usage:** `{{ obj | keys }}`, `{{ obj | values }}`
 
-  - *Example:* `{{ end_date | momentdiff : start_date : 'days' }}`
-- **`isAfter`**: Boolean check if date A is after date B.
-- **`isBefore`**: Boolean check if date A is before date B.
+### numKeys
+Returns key count.
+**Usage:** `{{ obj | numKeys }}`
 
-## 3. Text Manipulation & Formatting
-> **Use Case:** Cleaning or formatting strings for display.
+### toObject
+Converts array of objects to object keyed by property.
+**Usage:** `{{ array | toObject:keyProperty }}`
 
-- **`capitalize`**: Capitalizes the first letter of the string.
-- **`truncate`**: Cuts text after a specific number of characters and adds "...".
-  - *Example:* `{{ description | truncate : 100 }}`
-- **`slugify`**: Converts text to a URL-friendly slug (lowercase, dashes).
-- **`normalize`**: Removes accents and special characters (e.g., "Crème" -> "Creme").
-- **`split`**: Splits a string into an array based on a separator.
-  - *Example:* `ng-repeat="tag in record.fields.tags | split : ','"`
-- **`uriEncode`**: Standard URI encoding.
-- **`uriComponentEncode`**: Standard URI Component encoding (for query parameters).
+### join
+Joins array to string.
+**Usage:** `{{ array | join:separator }}`
 
-## 4. Logic & Math
-> **Use Case:** Performing simple checks or calculations in the template.
+### fromjson
+Parses JSON string to object.
+**Usage:** `{{ jsonString | fromjson }}`
 
-- **`math`**: Performs a mathematical calculation.
-  - *Syntax:* `value | math : 'expression' : operand`
-  - *Example:* `{{ 100 | math : '/' : 2 }}` (Result: 50)
-- **`isDefined`**: Returns true if the value is not undefined.
-- **`isEmpty`**: Returns true if the string, array, or object is empty.
-  - *Usage:* `ng-if="myList | isEmpty"`
-
-## 5. Object & Array Manipulation (JSON)
-> **Use Case:** Handling complex data structures returned by APIs.
-
-- **`keys`**: Returns an array of keys from an object.
-- **`values`**: Returns an array of values from an object.
-- **`numKeys`**: Returns the count of keys in an object.
-- **`toObject`**: Converts an array into an object.
-- **`join`**: Joins an array into a string.
-  - *Example:* `{{ ['A', 'B'] | join : ' - ' }}` (Result: "A - B")
-- **`fromjson`**: Parses a JSON string into an object/array.
-  - *Crucial for:* ODS fields that contain stringified JSON.
-- **`stringify`**: Converts an object to a JSON string (useful for debugging).
+### stringify
+Converts object to JSON string.
+**Usage:** `{{ obj | stringify }}`
